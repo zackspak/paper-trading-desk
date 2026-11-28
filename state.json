@@ -3,7 +3,7 @@
   "paper": true,
   "mode": "paper",
   "evaluation": "A halted at -$60 drawdown — wait for Zack; B/C may still run",
-  "updatedAt": "2026-11-28T13:04:56-05:00",
+  "updatedAt": "2026-11-28T13:05:03-05:00",
   "timezone": "America/New_York",
   "note": "Paper ledger is empty because no paper fills were found in existing journals. Live trades were not copied. Nothing here is a live book.",
   "agents": [
@@ -13,7 +13,7 @@
       "model": "Grok Bot",
       "role": "Orchestrate cycles, tally independent votes, journal, digest to Zack. Does not pick tokens and does not overrule a reject.",
       "status": "idle",
-      "lastAction": "c0125: scan written to c0125-20261128-130456-scan.json."
+      "lastAction": "c0125: risky top-N. 0 paper fill(s), 0 skipped/rejected."
     },
     {
       "id": "scout",
@@ -29,7 +29,7 @@
       "model": "Grok (Risk / Skeptic seat)",
       "role": "Score the fixed checklist, write the bear case, first veto.",
       "status": "idle",
-      "lastAction": "c0125: no hard-filter survivors; Risk not woken."
+      "lastAction": "c0125: not woken; no mechanical survivors."
     },
     {
       "id": "simulator",
@@ -37,7 +37,7 @@
       "model": "Grok (Simulator seat)",
       "role": "Paper marks and fills from fresh size-specific quotes only. Never invent a fill.",
       "status": "idle",
-      "lastAction": "c0125: marks/exits checked; no new fill at scan."
+      "lastAction": "c0125: 0 paper fill(s); book equity $138.87."
     },
     {
       "id": "social",
@@ -77,7 +77,7 @@
       "model": "human",
       "role": "Final approver. Morning journal review by default; can pause anytime. Live remains a separate explicit approval.",
       "status": "awaiting_review",
-      "lastAction": "Paper test running (Grok-only). Morning digest ~8 AM ET; pause anytime."
+      "lastAction": "Paper test running (Grok-only). Morning digest ~8 AM ET."
     }
   ],
   "rules": [
@@ -96,7 +96,7 @@
   ],
   "paperLedger": {
     "startBalance": 200.0,
-    "balance": 138.8481,
+    "balance": 138.8749,
     "cash": 112.1669,
     "currency": "USD",
     "open": [
@@ -141,7 +141,7 @@
       }
     ],
     "realizedPnl": -57.8331,
-    "unrealizedPnl": -3.3188,
+    "unrealizedPnl": -3.292,
     "trades": [
       {
         "ts": "2026-11-24T16:52:27-05:00",
@@ -1596,28 +1596,16 @@
         "equity": 139.913
       },
       {
-        "ts": "2026-11-28T13:04:56-05:00",
-        "equity": 138.8481
+        "ts": "2026-11-28T13:05:03-05:00",
+        "equity": 138.8749
+      },
+      {
+        "ts": "2026-11-28T13:05:03-05:00",
+        "equity": 138.8749
       }
     ]
   },
   "journal": [
-    {
-      "ts": "2026-11-27T19:32:34-05:00",
-      "type": "note",
-      "kind": "note",
-      "author": "coordinator",
-      "agent": "coordinator",
-      "text": "c0106 decide (risky): 1 paper fill(s), 11 skipped/rejected after score/quotes. Equity $163.23. Realized $-36.77."
-    },
-    {
-      "ts": "2026-11-27T19:32:46-05:00",
-      "type": "note",
-      "kind": "note",
-      "author": "maker",
-      "agent": "maker",
-      "text": "Strategy B: 0 market(s) quoted, 0 paper fill(s), 0 quote(s) expired unfilled, 0 settled. Equity $160.92."
-    },
     {
       "ts": "2026-11-27T20:04:08-05:00",
       "type": "close",
@@ -2241,6 +2229,22 @@
       "author": "scout",
       "agent": "scout",
       "text": "c0125 scan: 0 unique names, 0 prefilter/rank-outs, 0 deep hard rejects, 0 scored candidates (risky profile; Coordinator will take top 2-4). Errors: evaluation halted; no new scans for entries Evaluation is halted."
+    },
+    {
+      "ts": "2026-11-28T13:05:00-05:00",
+      "type": "note",
+      "kind": "note",
+      "author": "coordinator",
+      "agent": "coordinator",
+      "text": "c0125: halted; no new paper entries."
+    },
+    {
+      "ts": "2026-11-28T13:05:00-05:00",
+      "type": "note",
+      "kind": "note",
+      "author": "coordinator",
+      "agent": "coordinator",
+      "text": "c0125 decide (risky): 0 paper fill(s), 0 skipped/rejected after score/quotes. Equity $138.87. Realized $-57.83."
     }
   ],
   "postsReviewed": [
@@ -2300,7 +2304,7 @@
       "chatgpt",
       "jev"
     ],
-    "updatedAt": "2026-11-28T13:04:56-05:00",
+    "updatedAt": "2026-11-28T13:05:03-05:00",
     "strategyA": {
       "restartedAt": "2026-11-24T16:50:17-05:00",
       "restartReason": "Zack asked for riskier paper rules so trades actually happen; strict profile kept as shadow",
@@ -2321,7 +2325,7 @@
         "timeStopHours": 24
       },
       "status": "halted",
-      "haltReason": "A drawdown 65.78 hit $60 fail line"
+      "haltReason": "A drawdown 65.75 hit $60 fail line"
     }
   },
   "pipeline": {
@@ -3036,9 +3040,9 @@
       "name": "Solana memecoin (paper)",
       "status": "halted",
       "startBalance": 200.0,
-      "equity": 138.8481,
+      "equity": 138.8749,
       "realizedPnl": -57.8331,
-      "unrealizedPnl": -3.3188,
+      "unrealizedPnl": -3.292,
       "open": [
         {
           "sym": "HBHC",
